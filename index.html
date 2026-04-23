@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Old Heritage RP · Restricciones Licencias A4 / A5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #020617;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 20%, rgba(168,85,247,0.25), transparent 40%),
+                  radial-gradient(circle at 80% 30%, rgba(168,85,247,0.2), transparent 40%),
+                  radial-gradient(circle at 50% 80%, rgba(168,85,247,0.15), transparent 50%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .hero-logo {
+      flex-shrink: 0;
+      line-height: 0;
+    }
+    .logo-img {
+      display: block;
+      max-height: 64px;
+      width: auto;
+      filter: drop-shadow(0 4px 12px rgba(168,85,247,0.4));
+      transition: filter 0.2s ease;
+    }
+    .logo-img:hover {
+      filter: drop-shadow(0 6px 16px rgba(168,85,247,0.6));
+    }
+
+    .hero-text {
+      border-left: 4px solid #a855f7;
+      padding-left: 1.2rem;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.5rem;
+    }
+    .sub {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      border-left: 1px solid rgba(168,85,247,0.4);
+      padding-left: 1rem;
+      margin-left: 0rem;
+    }
+
+    /* Panel de bienvenida + selector de licencia */
+    .welcome-panel {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(168,85,247,0.4);
+      border-radius: 32px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .welcome-message {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(120deg, #e2e8f0, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .license-selector {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .license-btn {
+      background: rgba(0,0,0,0.5);
+      border: 1.5px solid #a855f7;
+      border-radius: 60px;
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #c084fc;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+    }
+    .license-btn.active {
+      background: #a855f7;
+      color: #0f0f1f;
+      box-shadow: 0 0 12px #a855f7;
+      border-color: #a855f7;
+    }
+    .license-btn:hover:not(.active) {
+      background: rgba(168,85,247,0.3);
+      transform: translateY(-2px);
+    }
+
+    .search-panel {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 32px;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: flex-end;
+      transition: opacity 0.2s;
+    }
+    .filter-group {
+      flex: 1;
+      min-width: 180px;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: #a855f7;
+      margin-bottom: 0.4rem;
+    }
+    .filter-group select, .filter-group input {
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(168,85,247,0.4);
+      border-radius: 20px;
+      padding: 0.7rem 1rem;
+      color: #f1f5f9;
+      font-family: 'Inter', monospace;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    .filter-group select:focus, .filter-group input:focus {
+      border-color: #c084fc;
+      box-shadow: 0 0 6px rgba(168,85,247,0.6);
+    }
+    .reset-btn {
+      background: rgba(168,85,247,0.2);
+      border: 1px solid #a855f7;
+      border-radius: 40px;
+      padding: 0.7rem 1.6rem;
+      font-weight: 600;
+      color: #c084fc;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+      height: fit-content;
+    }
+    .reset-btn:hover {
+      background: #a855f7;
+      color: #0f0f1f;
+      border-color: #a855f7;
+      box-shadow: 0 0 10px #a855f7;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+      padding: 0 0.5rem;
+    }
+    .count-badge {
+      background: rgba(168,85,247,0.25);
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #c084fc;
+    }
+    .ban-icon {
+      background: #7f1a1a;
+      border-radius: 20px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: #ff9999;
+      border: 1px solid #ef4444;
+    }
+
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .vehicle-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 28px;
+      padding: 1.2rem 1.4rem;
+      transition: all 0.25s ease;
+      border-left: 4px solid #a855f7;
+    }
+    .vehicle-card:hover {
+      transform: translateY(-4px);
+      background: rgba(30, 41, 59, 0.7);
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.5);
+      border-left-width: 5px;
+    }
+    .vehicle-brand {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #a855f7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vehicle-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      word-break: break-word;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+    .vehicle-year {
+      display: inline-block;
+      background: rgba(168,85,247,0.2);
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #d9b4ff;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .vehicle-variant {
+      display: inline-block;
+      background: #7f1a1a;
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #ff9999;
+      border: 1px solid #ef4444;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .tags-container {
+      margin-top: 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      background: rgba(0,0,0,0.3);
+      border-radius: 40px;
+      color: #94a3b8;
+      font-style: italic;
+      border: 1px dashed #a855f7;
+    }
+    .license-badge-header {
+      display: inline-block;
+      background: #a855f7;
+      border-radius: 30px;
+      padding: 0.2rem 1rem;
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: #020617;
+      margin-left: 0.8rem;
+      vertical-align: middle;
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #475569;
+      border-top: 1px solid rgba(168,85,247,0.3);
+      padding-top: 1.5rem;
+    }
+    @media (max-width: 700px) {
+      .app-container { padding: 1rem; }
+      .hero {
+        justify-content: center;
+        text-align: center;
+      }
+      .hero-text {
+        text-align: left;
+      }
+      .search-panel { flex-direction: column; align-items: stretch; }
+      .reset-btn { align-self: center; width: fit-content; }
+      .vehicle-grid { grid-template-columns: 1fr; }
+      .logo-img { max-height: 48px; }
+      .welcome-panel { padding: 1.2rem; }
+      .license-btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="hero">
+    <div class="hero-logo">
+      <img src="icono.png" alt="Old Heritage RP" class="logo-img" onerror="this.style.opacity='0.5';">
+    </div>
+    <div class="hero-text">
+      <h1>RESTRICCIONES LICENCIA A4 / A5</h1>
+      <div class="sub">Old Heritage RP · Listas oficiales de vehículos prohibidos</div>
+    </div>
+  </div>
+
+  <!-- Panel bienvenida + selector de licencia -->
+  <div class="welcome-panel">
+    <div class="welcome-message">
+      ✦ Bienvenido a la web de restricciones de licencias A5 y A4. Por favor, complete los filtros para continuar. ✦
+    </div>
+    <div class="license-selector">
+      <button id="licenseA4Btn" class="license-btn">🚫 Restricción Licencia A4</button>
+      <button id="licenseA5Btn" class="license-btn">⚠️ Restricción Licencia A5</button>
+    </div>
+  </div>
+
+  <!-- Panel de búsqueda y filtros (solo se activa cuando se elige licencia) -->
+  <div class="search-panel" id="searchPanel" style="opacity:0.6; pointer-events:none;">
+    <div class="filter-group">
+      <label>🏭 MARCA</label>
+      <select id="brandFilter">
+        <option value="all">Todas las marcas</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>🔍 MODELO O VERSIÓN</label>
+      <input type="text" id="modelSearch" placeholder="Ej: Determinator, Type-5, Acesera..." autocomplete="off">
+    </div>
+    <div class="filter-group">
+      <label>📅 AÑO EXACTO</label>
+      <input type="number" id="yearFilter" placeholder="Ej: 2023" step="1" min="1900" max="2030">
+    </div>
+    <button class="reset-btn" id="resetFilters">⟳ Limpiar filtros</button>
+  </div>
+
+  <div class="stats">
+    <span class="count-badge" id="resultCount">Selecciona una licencia primero</span>
+    <span class="count-badge"><span class="ban-icon">PROHIBIDO</span> · Lista oficial</span>
+  </div>
+
+  <div id="vehiclesContainer" class="vehicle-grid">
+    <div class="no-results">🔒 Elige una licencia (A4 o A5) para ver los vehículos prohibidos.</div>
+  </div>
+  <footer>© Old Heritage RP — Estos vehículos tienen prohibida su circulación según la licencia. Cualquier uso indebido conlleva sanciones administrativas.</footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // LISTA EXCLUSIVA DE VEHÍCULOS PROHIBIDOS SEGÚN EL DOCUMENTO ENTREGADO
+  // LICENCIA A4 y LICENCIA A5 (datos separados)
+  // --------------------------------------------------------------
+
+  // ----- DATOS LICENCIA A4 (según el listado original) -----
+  const licenseA4Vehicles = [
+    // ARROW
+    { brand: "ARROW", year: 1988, name: "Phoenix Dimensional Traveler", variants: [] },
+    // BARCHETTA
+    { brand: "BARCHETTA", year: 2022, name: "Chiave", variants: ["Trofeo", "Trofeo Champ", "Modena S"] },
+    { brand: "BARCHETTA", year: 2023, name: "Corsica", variants: [] },
+    // BULLHORN
+    { brand: "BULLHORN", year: 1969, name: "Canaveral Champion", variants: [] },
+    { brand: "BULLHORN", year: 2018, name: "Buffalo SFP-10", variants: [] },
+    { brand: "BULLHORN", year: 2018, name: "Buffalo SFP-1750TT", variants: [] },
+    { brand: "BULLHORN", year: 2022, name: "Buffalo T-Wex", variants: [] },
+    { brand: "BULLHORN", year: 2022, name: "Buffalo K-Wex", variants: [] },
+    { brand: "BULLHORN", year: 2023, name: "Determinator 170", variants: [] },
+    // CELESTIAL
+    { brand: "CELESTIAL", year: 2021, name: "Type-5", variants: ["Plaid+"] },
+    { brand: "CELESTIAL", year: 2021, name: "Type-7", variants: ["Plaid"] },
+    { brand: "CELESTIAL", year: 2022, name: "Type-7", variants: ["Surge", "Surge Ivy"] },
+    { brand: "CELESTIAL", year: 2022, name: "Type-5 'Reactive Series'", variants: [] },
+    { brand: "CELESTIAL", year: 2023, name: "FCT", variants: [] },
+    { brand: "CELESTIAL", year: 2023, name: "Type-1", variants: [] },
+    { brand: "CELESTIAL", year: 2025, name: "Type-FT FX-Edition", variants: [] },
+    { brand: "CELESTIAL", year: 2025, name: "Type-5", variants: ["Surge", "Surge Track Pack"] },
+    { brand: "CELESTIAL", year: 2025, name: "Type-7", variants: ["Surge Ivy", "Surge"] },
+    // CHEVLON
+    { brand: "CHEVLON", year: 2002, name: "Corbeta", variants: ["Z06", "Tigershark"] },
+    { brand: "CHEVLON", year: 2017, name: "Guardian", variants: ["SS Oppressor"] },
+    { brand: "CHEVLON", year: 2021, name: "Arrojo", variants: ["TZ", "TZR"] },
+    { brand: "CHEVLON", year: 2023, name: "Corbeta Manta HEEN", variants: [] },
+    { brand: "CHEVLON", year: 2023, name: "Corbeta Manta Z06", variants: [] },
+    { brand: "CHEVLON", year: 2024, name: "Corbeta Manta t-Hay", variants: [] },
+    // CHIARA
+    { brand: "CHIARA", year: 1962, name: "Chiara Berlinetta GT", variants: [] },
+    { brand: "CHIARA", year: 2024, name: "Chiara Vincenzo", variants: [] },
+    { brand: "CHIARA", year: 2024, name: "Chiara 006", variants: [] },
+    // COLIN
+    { brand: "COLIN", year: 2024, name: "Commander", variants: [] },
+    // DOGG
+    { brand: "DOGG", year: 2019, name: "Manta H1000", variants: [] },
+    { brand: "DOGG", year: 2023, name: "Amigo DOGG D1000", variants: [] },
+    // DURANT
+    { brand: "DURANT", year: 2019, name: "H1300", variants: [] },
+    { brand: "DURANT", year: 2020, name: "Voyager", variants: [] },
+    // EEEZEE
+    { brand: "EEEZEE", year: 2008, name: "Ziggy", variants: [] },
+    // ELEKTRISK
+    { brand: "ELEKTRISK", year: 2025, name: "Pluto", variants: [] },
+    // FALCON
+    { brand: "FALCON", year: 2005, name: "Heritage", variants: [] },
+    // FERDINAND
+    { brand: "FERDINAND", year: 2006, name: "Ultima", variants: [] },
+    { brand: "FERDINAND", year: 2007, name: "Ultima", variants: [] },
+    // FOX MOUNTAIN
+    { brand: "FOX MOUNTAIN", year: null, name: "Ranger", variants: [] },
+    { brand: "FOX MOUNTAIN", year: null, name: "4x4", variants: [] },
+    { brand: "FOX MOUNTAIN", year: null, name: "Vertex", variants: [] },
+    { brand: "FOX MOUNTAIN", year: null, name: "SLK-6789", variants: [] },
+    { brand: "FOX MOUNTAIN", year: null, name: "Dust", variants: [] },
+    // GLOBE
+    { brand: "GLOBE", year: 1996, name: "City AeroPod", variants: [] },
+    { brand: "GLOBE", year: 1996, name: "City MegaCity Super Limo 2000", variants: [] },
+    // IDEA
+    { brand: "IDEA", year: 2015, name: "Twofer Milkjug", variants: [] },
+    // LAWN-KING
+    { brand: "LAWN-KING", year: 2014, name: "G50X", variants: [] },
+    { brand: "LAWN-KING", year: 2025, name: "G50X Super Bagger", variants: [] },
+    // LELAND
+    { brand: "LELAND", year: 2023, name: "LTS5 V", variants: ["V-Series Blackwing variants"] },
+    { brand: "LELAND", year: 2023, name: "LTS5 V HEEN H1000", variants: [] },
+    // MARLIN MOTORS
+    { brand: "MARLIN MOTORS", year: 2020, name: "Vivacite E", variants: [] },
+    { brand: "MARLIN MOTORS", year: 2021, name: "Bristol", variants: [] },
+    { brand: "MARLIN MOTORS", year: 2021, name: "London", variants: [] },
+    // MAUNTLEY
+    { brand: "MAUNTLEY", year: 2022, name: "Soarer", variants: [] },
+    { brand: "MAUNTLEY", year: 2022, name: "National GT", variants: [] },
+    { brand: "MAUNTLEY", year: 2022, name: "Windsor", variants: ["Speed", "Speed Duo-Tone"] },
+    // MAYFLOWER
+    { brand: "MAYFLOWER", year: 1958, name: "Rage Roxanne", variants: [] },
+    // NVNA
+    { brand: "NVNA", year: 2023, name: "Acesera", variants: [] },
+    // OVERLAND
+    { brand: "OVERLAND", year: 2020, name: "Apache SFP DOGG H1000", variants: [] },
+    { brand: "OVERLAND", year: 2021, name: "Combatant Ghoul 6x6", variants: [] },
+    // PAGANI
+    { brand: "PAGANI", year: 2006, name: "Zonda", variants: [] },
+    { brand: "PAGANI", year: 2017, name: "Huayra", variants: [] },
+    // POLAR CUSTOMS
+    { brand: "POLAR CUSTOMS", year: null, name: "SuperSleigh", variants: [] },
+    // RAMSEY
+    { brand: "RAMSEY", year: 2015, name: "50", variants: [] },
+    // SALEEN
+    { brand: "SALEEN", year: 2005, name: "S7 Twin Turbo", variants: [] },
+    { brand: "SALEEN", year: 2006, name: "S7 Twin Turbo Competition Package", variants: [] },
+    // SENTINEL
+    { brand: "SENTINEL", year: 2021, name: "Adventurer Limo", variants: [] },
+    // SHIZUOKA
+    { brand: "SHIZUOKA", year: 2023, name: "Slick Spec-X Lunar New Year", variants: [] },
+    { brand: "SHIZUOKA", year: 2024, name: "Alliance Milwaukee Edition", variants: [] },
+    // SILHOUETTE
+    { brand: "SILHOUETTE", year: 1986, name: "Attraente", variants: [] },
+    { brand: "SILHOUETTE", year: 1988, name: "Attraente", variants: [] },
+    // SIR RODGERS
+    { brand: "SIR RODGERS", year: 2022, name: "Constellation", variants: [] },
+    { brand: "SIR RODGERS", year: 2024, name: "Appiration", variants: [] },
+    { brand: "SIR RODGERS", year: 2024, name: "Appiration K-Edition", variants: [] },
+    // SURREY
+    { brand: "SURREY", year: 2020, name: "Speedlet", variants: [] },
+    // TAKEO
+    { brand: "TAKEO", year: 2023, name: "Takeo Experience", variants: [] },
+    // VISION
+    { brand: "VISION", year: 2023, name: "Praire Pre Runner", variants: [] },
+    // WAVE TRAVELLER
+    { brand: "WAVE TRAVELLER", year: 2021, name: "Custom", variants: [] },
+    // WESTERN
+    { brand: "WESTERN", year: null, name: "Hawk Go-Kart", variants: [] },
+    { brand: "WESTERN", year: null, name: "Lil' Kobold", variants: [] },
+    { brand: "WESTERN", year: 2021, name: "Sergal FR33DOM_RUN", variants: [] },
+    { brand: "WESTERN", year: 2022, name: "SYNTHTAUR", variants: [] },
+    { brand: "WESTERN", year: 2026, name: "Protogen", variants: ["E2MX-I Performo", "E2MX Performo", "XRh"] },
+    { brand: "WESTERN", year: 2026, name: "Protogen-X", variants: ["E2MX-I Performo", "E2MX Performo", "XRh"] },
+    { brand: "WESTERN", year: 2026, name: "Western Protobunny Easter Truck", variants: [] },
+    // WOLFSBURG
+    { brand: "WOLFSBURG", year: 2007, name: "Pitch W12", variants: [] },
+    // WYNNE
+    { brand: "WYNNE", year: 1981, name: "Model-12 Futureline", variants: [] },
+    // SIN MARCA
+    { brand: "SIN MARCA", year: null, name: "Pumpkin Car", variants: [] },
+    { brand: "SIN MARCA", year: null, name: "Job Application", variants: [] },
+    { brand: "SIN MARCA", year: 2025, name: "Lawn-King G50X Super Bagger", variants: [] }
+  ];
+
+  // ----- DATOS LICENCIA A5 (según el listado entregado) -----
+  const licenseA5Vehicles = [
+    { brand: "GLOBE", year: 1996, name: "City MegaCity Super Limo 2000", variants: [] },
+    { brand: "WYNNE", year: 1981, name: "Model-12 Futureline Mk2", variants: [] },
+    { brand: "PAGANI", year: 2006, name: "Zonda", variants: [] },
+    { brand: "PAGANI", year: 2017, name: "Huayra", variants: [] },
+    { brand: "WAVE TRAVELLER", year: 2012, name: "Custom \"Land Yatch\"", variants: [] },
+    { brand: "ZEPHYR", year: 2015, name: "Vicieux", variants: [] },
+    { brand: "SKANE", year: 2018, name: "Rusa", variants: [] },
+    { brand: "DURANT", year: 2019, name: "Manta H1300", variants: [] },
+    { brand: "DURANT", year: 2019, name: "Manta H1000", variants: [] },
+    { brand: "DURANT", year: 2023, name: "Amigo DOGG H1000", variants: [] },
+    { brand: "OVERLAND", year: 2020, name: "Apache SFP DOGG H1000", variants: [] },
+    { brand: "SURREY", year: 2020, name: "Speedlet", variants: [] },
+    { brand: "CELESTIAL", year: 2022, name: "Type-5 'Reactive Series'", variants: [] },
+    { brand: "CELESTIAL", year: 2023, name: "Type-1", variants: [] },
+    { brand: "NVNA", year: 2023, name: "Acesera", variants: [] },
+    { brand: "NVNASPORT", year: 2023, name: "Acesera", variants: [] },
+    { brand: "SHIZUOKA", year: 2024, name: "Alliance Milwaukee Edition", variants: [] },
+    { brand: "SIN MARCA", year: null, name: "Mega Cart v2.0", variants: [] },
+    { brand: "SIN MARCA", year: null, name: "Pumpkin Car", variants: [] },
+    { brand: "FOX MOUNTAIN", year: null, name: "Vertex", variants: [] },
+    { brand: "FOX MOUNTAIN", year: null, name: "SLK-6789", variants: [] },
+    { brand: "FOX MOUNTAIN", year: null, name: "Ranger", variants: [] },
+    { brand: "FOX MOUNTAIN", year: null, name: "4x4", variants: [] },
+    { brand: "POLAR CUSTOMS", year: null, name: "SuperSleigh", variants: [] },
+    { brand: "WESTERN", year: null, name: "Hawk Go-Kart", variants: [] },
+    { brand: "WESTERN", year: null, name: "Lil' Kobold", variants: [] }
+  ];
+
+  let currentLicense = null;       // 'A4' o 'A5'
+  let currentVehicleList = [];
+  let currentBrand = "all";
+  let currentModelSearch = "";
+  let currentYear = "";
+
+  // Elementos del DOM
+  const brandSelect = document.getElementById("brandFilter");
+  const modelInput = document.getElementById("modelSearch");
+  const yearInput = document.getElementById("yearFilter");
+  const resetBtn = document.getElementById("resetFilters");
+  const searchPanelDiv = document.getElementById("searchPanel");
+  const vehiclesContainer = document.getElementById("vehiclesContainer");
+  const resultCountSpan = document.getElementById("resultCount");
+  const licenseA4Btn = document.getElementById("licenseA4Btn");
+  const licenseA5Btn = document.getElementById("licenseA5Btn");
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // poblar dropdown marcas según la lista activa
+  function populateBrandDropdown() {
+    if (!currentVehicleList.length) {
+      brandSelect.innerHTML = '<option value="all">Todas las marcas</option>';
+      return;
+    }
+    const brandsSet = new Set(currentVehicleList.map(v => v.brand));
+    const sortedBrands = Array.from(brandsSet).sort((a,b) => a.localeCompare(b));
+    brandSelect.innerHTML = '<option value="all">🏁 Todas las marcas (orden alfabético)</option>';
+    for (let brand of sortedBrands) {
+      brandSelect.innerHTML += `<option value="${escapeHtml(brand)}">${escapeHtml(brand)}</option>`;
+    }
+  }
+
+  function filterVehicles() {
+    let filtered = [...currentVehicleList];
+    if (currentBrand !== "all") {
+      filtered = filtered.filter(v => v.brand === currentBrand);
+    }
+    if (currentModelSearch.trim() !== "") {
+      const term = currentModelSearch.trim().toLowerCase();
+      filtered = filtered.filter(v => {
+        if (v.name.toLowerCase().includes(term)) return true;
+        if (v.variants && v.variants.some(vr => vr.toLowerCase().includes(term))) return true;
+        return false;
+      });
+    }
+    if (currentYear !== "" && !isNaN(parseInt(currentYear))) {
+      const yearNum = parseInt(currentYear, 10);
+      filtered = filtered.filter(v => v.year !== null && v.year === yearNum);
+    }
+    return filtered;
+  }
+
+  function renderList() {
+    if (!currentLicense) {
+      vehiclesContainer.innerHTML = `<div class="no-results">🔒 Elige una licencia (A4 o A5) para ver los vehículos prohibidos.</div>`;
+      resultCountSpan.innerHTML = `Selecciona una licencia primero`;
+      return;
+    }
+    const filtered = filterVehicles();
+    const totalBase = currentVehicleList.length;
+    resultCountSpan.innerHTML = `${filtered.length} vehículo${filtered.length !== 1 ? 's' : ''} prohibido(s) · Total licencia ${currentLicense}: ${totalBase}`;
+    if (filtered.length === 0) {
+      vehiclesContainer.innerHTML = `<div class="no-results">⛔ No hay coincidencias. Este vehículo no está en la lista negra de la licencia ${currentLicense} o el filtro es muy estricto.</div>`;
+      return;
+    }
+    let html = "";
+    for (let v of filtered) {
+      const yearDisplay = v.year ? `<span class="vehicle-year">${v.year}</span>` : `<span class="vehicle-year" style="background:#2d1b3e;">Año ?</span>`;
+      let variantsHtml = "";
+      if (v.variants && v.variants.length > 0) {
+        for (let variant of v.variants) {
+          variantsHtml += `<span class="vehicle-variant">${escapeHtml(variant)}</span>`;
+        }
+      }
+      html += `
+        <div class="vehicle-card">
+          <div class="vehicle-brand">
+            <span>🚫 ${escapeHtml(v.brand)}</span>
+            <span class="ban-icon">PROHIBIDO ${currentLicense}</span>
+          </div>
+          <div class="vehicle-name">${escapeHtml(v.name)}</div>
+          <div class="tags-container">
+            ${yearDisplay}
+            ${variantsHtml}
+          </div>
+        </div>
+      `;
+    }
+    vehiclesContainer.innerHTML = html;
+  }
+
+  function resetFilters() {
+    if (!currentLicense) return;
+    brandSelect.value = "all";
+    modelInput.value = "";
+    yearInput.value = "";
+    currentBrand = "all";
+    currentModelSearch = "";
+    currentYear = "";
+    renderList();
+  }
+
+  function setLicense(licenseType) {
+    currentLicense = licenseType;
+    if (licenseType === 'A4') {
+      currentVehicleList = [...licenseA4Vehicles];
+      licenseA4Btn.classList.add('active');
+      licenseA5Btn.classList.remove('active');
+    } else {
+      currentVehicleList = [...licenseA5Vehicles];
+      licenseA5Btn.classList.add('active');
+      licenseA4Btn.classList.remove('active');
+    }
+    // resetear filtros internos y dropdown
+    currentBrand = "all";
+    currentModelSearch = "";
+    currentYear = "";
+    brandSelect.value = "all";
+    modelInput.value = "";
+    yearInput.value = "";
+    // habilitar panel de búsqueda visualmente
+    searchPanelDiv.style.opacity = "1";
+    searchPanelDiv.style.pointerEvents = "auto";
+    populateBrandDropdown();
+    renderList();
+  }
+
+  function initEventListeners() {
+    licenseA4Btn.addEventListener("click", () => setLicense('A4'));
+    licenseA5Btn.addEventListener("click", () => setLicense('A5'));
+    brandSelect.addEventListener("change", (e) => {
+      if (!currentLicense) return;
+      currentBrand = e.target.value;
+      renderList();
+    });
+    modelInput.addEventListener("input", (e) => {
+      if (!currentLicense) return;
+      currentModelSearch = e.target.value;
+      renderList();
+    });
+    yearInput.addEventListener("input", (e) => {
+      if (!currentLicense) return;
+      currentYear = e.target.value;
+      renderList();
+    });
+    resetBtn.addEventListener("click", () => {
+      if (!currentLicense) return;
+      resetFilters();
+    });
+  }
+
+  // estado inicial: sin licencia seleccionada, deshabilitar búsqueda visualmente
+  function init() {
+    initEventListeners();
+    searchPanelDiv.style.opacity = "0.6";
+    searchPanelDiv.style.pointerEvents = "none";
+    brandSelect.innerHTML = '<option value="all">Todas las marcas</option>';
+    vehiclesContainer.innerHTML = `<div class="no-results">🔒 Elige una licencia (A4 o A5) para ver los vehículos prohibidos.</div>`;
+    resultCountSpan.innerHTML = `Selecciona una licencia primero`;
+  }
+
+  window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
